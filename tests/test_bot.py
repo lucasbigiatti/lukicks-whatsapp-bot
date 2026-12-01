@@ -33,6 +33,13 @@ def test_talle_con_en():
     assert "XL" not in r.texto
 
 
+def test_consulta_con_hola_quiero_no_es_compra():
+    # "hola quiero" contiene el texto "la quiero": no debe tomarse como compra
+    r = responder("hola quiero ver el stock de remeras que tienen en talle L", S)
+    assert not r.derivar
+    assert "Dark Oatmeal Tee" in r.texto
+
+
 def test_compra_usa_contexto_de_la_consulta_anterior():
     ctx: dict = {}
     responder("cuanto salen las rayban?", S, ctx)
