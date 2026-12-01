@@ -20,7 +20,8 @@ class Respuesta:
 
 def _contiene(texto: str, palabras: list[str]) -> bool:
     t = f" {inventory.normalizar(texto)} "
-    return any(f" {p} " in t or (" " in p and p in t) for p in palabras)
+    # Siempre con palabras completas: "hola quiero" no debe coincidir con "la quiero"
+    return any(f" {p} " in t for p in palabras)
 
 
 SALUDOS = ["hola", "buenas", "buen dia", "buenas tardes", "buenas noches", "hey", "holaa"]
